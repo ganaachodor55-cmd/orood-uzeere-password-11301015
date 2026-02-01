@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Нэг асуулт</title>
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:linear-gradient(135deg,#ff9acb,#ffd6ea);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.card{
+  background:#fff;
+  padding:20px;
+  border-radius:16px;
+  width:90%;
+  max-width:360px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+button{
+  padding:10px 20px;
+  margin:8px;
+  border:none;
+  border-radius:20px;
+  font-size:16px;
+  cursor:pointer;
+}
+.yes{background:#ff4d88;color:#fff;}
+.no{background:#ddd;}
+input{
+  padding:8px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  width:80%;
+}
+</style>
+</head>
+<body>
+
+<div class="card" id="card">
+  <h2>Нэг асуулт байна…</h2>
+  <p>Би чамд хайртай. Харин чи надад хайртай юу?</p>
+  <button class="yes" onclick="yes()">Yes</button>
+  <button class="no" onclick="no()">No</button>
+</div>
+
+<script>
+function yes(){
+  document.getElementById("card").innerHTML=`
+    <h2>❤️</h2>
+    <p><b>У.Буянзул би чамайг авч суунадаа.</b><br>
+    Өнөөдрөөс бидний түүх эхэллээ ✨</p>
+    <button class="yes" onclick="secret()">🔒 Нууц мессеж</button>
+  `;
+}
+
+function no(){
+  document.getElementById("card").innerHTML=`
+    <h2>😅</h2>
+    <p>zza bye 👋</p>
+  `;
+}
+
+function secret(){
+  document.getElementById("card").innerHTML=`
+    <h3>Нууц</h3>
+    <p>Password оруулна уу</p>
+    <input id="pw" type="password"><br><br>
+    <button class="yes" onclick="check()">Нээх</button>
+  `;
+}
+
+function check(){
+  const pw=document.getElementById("pw").value;
+  if(pw==="11301015"){
+    document.getElementById("card").innerHTML=`
+      <h2>💖</h2>
+      <p><b>Чи зөвшөөрвөл<br>би үргэлж чиний хажууд байна.</b></p>
+    `;
+  }else{
+    document.getElementById("card").innerHTML=`
+      <p>Буруу password 😅</p>
+      <button onclick="secret()">Дахиад оролдох</button>
+    `;
+  }
+}
+</script>
+
+</body>
+</html>
